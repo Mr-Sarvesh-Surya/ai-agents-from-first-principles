@@ -370,6 +370,32 @@ Response (JSON only):"""
         return create_atomic_action(self.llm, step)
     
 
+    ### Atom of Thought (AOT)
+
+    def create_aot_plan(self,goal:str)->dict|None:
+        """
+        Generate an AoT execution graph
+
+        returns :  AoT graph with atomic nodes dependencies  
+        """
+
+        return create_aot_graph(self.llm, goal)
+    
+
+    def execute_aot_plan(self,graph:dict)->list:
+        """
+        Execute an AoT graph respecting dependencies 
+
+        Returns :
+            List of execution results 
+        """
+
+        def execute_action(action:str):
+            return f"Executed: {action}"
+        
+        return execute_graph(graph,execute_action)
+    
+
 
 
 
